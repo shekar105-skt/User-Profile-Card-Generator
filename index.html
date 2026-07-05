@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate a professional profile card by entering your name, bio, and profile image URL." />
+  <title>User Profile Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- ===== Header ===== -->
+    <header class="header">
+      <span class="header__badge">Profile Builder v1.0</span>
+      <h1 class="header__title">Profile Card Generator</h1>
+      <p class="header__subtitle">Enter your details below and generate a stunning profile card in seconds.</p>
+    </header>
+
+    <!-- ===== Form Card ===== -->
+    <section class="glass-card" aria-label="Profile input form">
+      <form class="form" id="profileForm" novalidate>
+
+        <!-- Name -->
+        <div class="field">
+          <label class="field__label" for="nameInput">Full Name</label>
+          <input
+            class="field__input"
+            type="text"
+            id="nameInput"
+            name="name"
+            placeholder="e.g. Jane Doe"
+            autocomplete="name"
+            required
+          />
+          <span class="field__error" id="nameError" role="alert"></span>
+        </div>
+
+        <!-- Bio -->
+        <div class="field">
+          <label class="field__label" for="bioInput">Bio</label>
+          <textarea
+            class="field__textarea"
+            id="bioInput"
+            name="bio"
+            placeholder="Tell us about yourself…"
+            maxlength="300"
+            required
+          ></textarea>
+          <div class="field__meta" id="bioCounter">0 / 300</div>
+          <span class="field__error" id="bioError" role="alert"></span>
+        </div>
+
+        <!-- Image URL -->
+        <div class="field">
+          <label class="field__label" for="imageInput">Profile Image URL (Optional)</label>
+          <input
+            class="field__input"
+            type="url"
+            id="imageInput"
+            name="image_url"
+            placeholder="https://example.com/photo.jpg"
+          />
+          <span class="field__error" id="imageError" role="alert"></span>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn-submit" type="submit" id="submitBtn">
+          <span class="btn-submit__content">
+            <span class="spinner" id="spinner"></span>
+            <span id="btnText">Generate Profile</span>
+          </span>
+        </button>
+      </form>
+
+      <!-- Global error banner -->
+      <div class="error-banner" id="errorBanner" role="alert"></div>
+    </section>
+
+    <!-- ===== Generated Profile Card ===== -->
+    <section class="profile-section" id="profileSection" aria-label="Generated profile card">
+      <p class="profile-section__heading">Your Profile</p>
+      <article class="profile-card" id="profileCard">
+        <div class="profile-card__avatar-wrapper">
+          <img
+            class="profile-card__avatar profile-card__avatar--hidden"
+            id="profileAvatar"
+            src=""
+            alt="Profile photo"
+          />
+          <div class="profile-card__avatar-fallback" id="profileAvatarFallback"></div>
+        </div>
+        <h2 class="profile-card__name" id="profileName"></h2>
+        <p class="profile-card__bio" id="profileBio"></p>
+      </article>
+      <div class="profile-section__actions">
+        <button class="btn-secondary" id="newProfileBtn" type="button">Create Another Profile</button>
+      </div>
+    </section>
+
+    <footer class="footer">Built with ♥ — Profile Card Generator</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
